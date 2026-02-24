@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if object_list %}
+        {% for post in object_list %}
+        <article class="post-entry">
+            <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+
+            <h2><a href="">{{ post.title }}</a></h2>
+            <p>{{ post.body|linebreaks }}</p>
+        </article>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <h2>Welcome to Django Blog!</h2>
+            <p>No posts yet. Go to the <a href="/admin/">admin panel</a> to create your first post.</p>
+        </div>
+    {% endif %}
+{% endblock content %}
+
+
