@@ -1,12 +1,11 @@
 from django.urls import path
-from .views import BlogListView,BlogDetailView
+from .views import BlogListView, BlogDetailView, BlogCreateView, BlogUpdateView
 
-# FIX: Created missing blog/urls.py file
-# The main urls.py has: path('', include('blog.urls'))
-# But the blog/urls.py file was missing, causing issues
-# This file defines URL patterns for the blog app
-
+# URL patterns for the blog application
 urlpatterns = [
-    path('post/<int:pk>/', BlogDetailView.as_view(), name='post_detail'), # new
-    path('', BlogListView.as_view(), name='home'),  # Maps root URL to BlogListView
+    path('', BlogListView.as_view(), name='home'),
+    path('post/<int:pk>/', BlogDetailView.as_view(), name='post_detail'),
+    path('post/new/', BlogCreateView.as_view(), name='post_new'),
+    path('post/<int:pk>/edit/',BlogUpdateView.as_view(), name='post_edit'),
+                                  
 ]
